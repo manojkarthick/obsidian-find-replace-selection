@@ -23,4 +23,6 @@ The plugin uses only Obsidian's public API.
 
 ## Release
 
-Update `version` in `manifest.json` and `package.json`, add the version to `versions.json`, then push a tag with the same name (for example `0.1.1`, with no `v` prefix). The workflow builds the plugin and attaches `main.js`, `manifest.json` and `styles.css` to a GitHub release.
+Releases are managed by [release-please](https://github.com/googleapis/release-please). Pushing conventional commits to `master` keeps a release PR open with the next version and changelog (`fix:` for patch, `feat:` for minor, `feat!:` or `BREAKING CHANGE:` for major; pre-1.0, breaking changes bump minor). Merging the release PR creates the bare semver tag, publishes the GitHub release, builds the plugin, and uploads `main.js`, `manifest.json`, and `styles.css`.
+
+`versions.json` is not updated by release-please. Add an entry by hand only in a PR that raises `minAppVersion`.
